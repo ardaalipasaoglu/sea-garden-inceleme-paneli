@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAPIMAG Sea Garden Resort Bodrum | 2026–2027 İnceleme Paneli</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Josefin Sans (Headings/Buttons) & Nunito Sans (Avenir Next fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Josefin Sans"', 'sans-serif'],
+            sans: ['"Avenir Next"', '"Nunito Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#70C276',
+              primaryDark: '#56A95C',
+              primarySoft: '#EDF8EE',
+              secondary: '#A39C91',
+              secondaryDark: '#7C756B',
+              secondarySoft: '#F3F1ED',
+              accent: '#FFC26B',
+              accentDark: '#DF9D3E',
+              accentSoft: '#FFF6E6',
+              bg: '#F8F7F4',
+              ink: '#2C302E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Avenir Next', 'Nunito Sans', system-ui, sans-serif;
+      background-color: #F8F7F4;
+      color: #2C302E;
+    }
+    h1, h2, h3, h4, button, .font-heading {
+      font-family: 'Josefin Sans', sans-serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #A39C91; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7C756B; }
+
+    /* Drag and drop visual feedback */
+    .kanban-card {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+    }
+    .kanban-card.dragging {
+      opacity: 0.45;
+      transform: scale(0.98);
+      box-shadow: 0 12px 28px -6px rgba(44, 48, 46, 0.2);
+    }
+    .kanban-column.drag-over {
+      background-color: #EDF8EE !important;
+      border-color: #70C276 !important;
+      box-shadow: inset 0 0 0 2px rgba(112, 194, 118, 0.4);
+    }
+    /* Modal entrance animation */
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-panel {
+      animation: modalIn 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ÜST BAŞLIK VE KONTROL PANELİ -->
+  <header class="bg-white border-b border-brand-secondary/30 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+      <!-- Satır 1: Logo + Marka Başlığı + Aksiyon Butonları -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3.5">
+          <!-- Hapimag Sea Garden Resort Bodrum SVG Amblemi + Yerel Logo Değiştirme -->
+          <div class="flex items-center gap-3 bg-brand-secondarySoft/80 border border-brand-secondary/35 rounded-2xl px-3.5 py-2">
+            <img id="customLogoImg" src="" alt="Hapimag Sea Garden Resort Bodrum Logo"
+              class="hidden h-9 w-auto max-w-[160px] object-contain rounded" />
+            <svg id="defaultLogoSvg" class="h-9 w-auto shrink-0" viewBox="0 0 232 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hapimag Sea Garden Resort Bodrum">
+              <rect x="0" y="6" width="4" height="36" rx="2" fill="#70C276" />
+              <circle cx="14" cy="14" r="2.2" fill="#FFC26B" />
+              <text x="22" y="20" fill="#2C302E" font-family="'Josefin Sans', sans-serif" font-size="14" font-weight="700" letter-spacing="3">HAPIMAG</text>
+              <line x1="12" y1="26" x2="215" y2="26" stroke="#A39C91" stroke-opacity="0.55" stroke-width="1.2" />
+              <text x="12" y="40" fill="#7C756B" font-family="'Josefin Sans', sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.1">Sea Garden Resort Bodrum</text>
+            </svg>
+            <label for="logoUploadInput" title="Kendi logo dosyanızı seçin"
+              class="font-heading text-[11px] font-semibold text-brand-secondaryDark hover:text-brand-primaryDark underline underline-offset-2 cursor-pointer shrink-0">
+              Logo Değiştir
+            </label>
+            <input id="logoUploadInput" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold text-brand-ink tracking-wide leading-tight">
+              HAPIMAG Sea Garden Resort Bodrum
+            </h1>
+            <p class="text-xs sm:text-sm text-brand-secondaryDark">
+              2026–2027 Tasarım &amp; Dijital İçerik İnceleme
+            </p>
+          </div>
+        </div>
+
+        <!-- Ana Aksiyon Butonları -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="openAddModalBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primaryDark text-brand-ink text-sm font-bold tracking-wide transition shadow-xs cursor-pointer">
+            + Yeni İçerik Ekle
+          </button>
+
+          <button id="exportCsvBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-brand-ink hover:bg-black text-white text-sm font-semibold tracking-wide transition shadow-xs cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+            </svg>
+            Kararları Excel/CSV İndir
+          </button>
+
+          <button id="resetDemoBtn" type="button" title="Örnek verileri geri yükle"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-brand-secondarySoft hover:bg-brand-secondary/30 text-brand-secondaryDark text-sm font-semibold transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Sıfırla
+          </button>
+        </div>
+      </div>
+
+      <!-- Satır 2: Sadece Tümü / Fiziksel Alan / Dijital Ekran Filtreleri -->
+      <div class="mt-4 pt-3 border-t border-brand-secondary/25 flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex p-1 rounded-xl bg-brand-secondarySoft border border-brand-secondary/30" role="group" aria-label="Kategori filtresi">
+          <button type="button" data-filter="Tümü"
+            class="filter-btn px-4 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer bg-white text-brand-primaryDark shadow-xs">
+            Tümü
+          </button>
+          <button type="button" data-filter="Fiziksel Alan"
+            class="filter-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer text-brand-secondaryDark hover:text-brand-ink">
+            Fiziksel Alan
+          </button>
+          <button type="button" data-filter="Dijital Ekran"
+            class="filter-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition cursor-pointer text-brand-secondaryDark hover:text-brand-ink">
+            Dijital Ekran
+          </button>
+        </div>
+
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-brand-primaryDark bg-brand-primarySoft border border-brand-primary/40 px-3 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-brand-primary"></span>
+          Değişiklikler otomatik kaydedilir
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3 SÜTUNLU SÜRÜKLE-BIRAK KANBAN PANOSU -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+
+      <!-- SÜTUN 1: İncelenecek -->
+      <section class="kanban-column bg-brand-secondarySoft/90 border border-brand-secondary/35 rounded-2xl p-3.5 transition-colors duration-150 min-h-[420px]"
+               data-status="İncelenecek">
+        <div class="flex items-center justify-between px-1 mb-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-brand-secondary"></span>
+            <div>
+              <h2 class="text-base font-bold text-brand-ink leading-tight">İncelenecek</h2>
+              <p class="text-[11px] text-brand-secondaryDark font-medium">2026 Mevcutlar</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-white border border-brand-secondary/35 text-xs font-bold text-brand-secondaryDark" data-count="İncelenecek">0</span>
+        </div>
+        <div class="column-body space-y-3 min-h-[300px]" data-dropzone="İncelenecek"></div>
+      </section>
+
+      <!-- SÜTUN 2: Aynı Kalabilir -->
+      <section class="kanban-column bg-brand-primarySoft/85 border border-brand-primary/45 rounded-2xl p-3.5 transition-colors duration-150 min-h-[420px]"
+               data-status="Aynı Kalabilir">
+        <div class="flex items-center justify-between px-1 mb-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-brand-primary"></span>
+            <div>
+              <h2 class="text-base font-bold text-brand-ink leading-tight">Aynı Kalabilir</h2>
+              <p class="text-[11px] text-brand-primaryDark font-medium">2027 Onay</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-white border border-brand-primary/45 text-xs font-bold text-brand-primaryDark" data-count="Aynı Kalabilir">0</span>
+        </div>
+        <div class="column-body space-y-3 min-h-[300px]" data-dropzone="Aynı Kalabilir"></div>
+      </section>
+
+      <!-- SÜTUN 3: Yenilenecek -->
+      <section class="kanban-column bg-brand-accentSoft/90 border border-brand-accent/65 rounded-2xl p-3.5 transition-colors duration-150 min-h-[420px]"
+               data-status="Yenilenecek">
+        <div class="flex items-center justify-between px-1 mb-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-brand-accent"></span>
+            <div>
+              <h2 class="text-base font-bold text-brand-ink leading-tight">Yenilenecek</h2>
+              <p class="text-[11px] text-brand-accentDark font-medium">2027 Revize</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-white border border-brand-accent/65 text-xs font-bold text-brand-accentDark" data-count="Yenilenecek">0</span>
+        </div>
+        <div class="column-body space-y-3 min-h-[300px]" data-dropzone="Yenilenecek"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-6 text-center text-xs text-brand-secondaryDark">
+    Hapimag Sea Garden Resort Bodrum · Tüm kartlar, durum değişiklikleri ve notlar tarayıcınızda otomatik saklanır.
+  </footer>
+
+  <!-- TOAST BİLDİRİMİ -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden bg-brand-ink text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-xl items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-brand-primary"></span>
+    <span id="toastText">Kaydedildi</span>
+  </div>
+
+  <!-- MODAL 1: YENİ İÇERİK EKLE -->
+  <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-ink/55 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-panel bg-white rounded-2xl shadow-2xl border border-brand-secondary/30 w-full max-w-lg overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-brand-secondary/20 bg-brand-bg">
+        <h3 id="addModalTitle" class="text-lg font-bold text-brand-ink">Yeni İçerik Ekle</h3>
+        <button id="closeAddModalBtn" type="button" aria-label="Kapat"
+          class="p-1.5 rounded-lg text-brand-secondaryDark hover:text-brand-ink hover:bg-brand-secondary/20 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="addForm" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-brand-ink mb-1" for="newTitle">Tasarım Adı *</label>
+          <input id="newTitle" type="text" required placeholder="Örn: Lobi Yönlendirme Totemi"
+            class="w-full px-3.5 py-2 text-sm rounded-xl border border-brand-secondary/40 focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:border-brand-primary" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-brand-ink mb-1" for="newType">Kategori *</label>
+            <select id="newType"
+              class="w-full px-3.5 py-2 text-sm rounded-xl border border-brand-secondary/40 bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:border-brand-primary">
+              <option value="Fiziksel Alan">Fiziksel Alan</option>
+              <option value="Dijital Ekran">Dijital Ekran</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-ink mb-1" for="newStatus">Durum *</label>
+            <select id="newStatus"
+              class="w-full px-3.5 py-2 text-sm rounded-xl border border-brand-secondary/40 bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:border-brand-primary">
+              <option value="İncelenecek">İncelenecek</option>
+              <option value="Aynı Kalabilir">Aynı Kalabilir</option>
+              <option value="Yenilenecek">Yenilenecek</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-brand-ink mb-1" for="newArea">Alan / Konum</label>
+          <input id="newArea" type="text" placeholder="Örn: Lobi, Havuz, Restoran"
+            class="w-full px-3.5 py-2 text-sm rounded-xl border border-brand-secondary/40 focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:border-brand-primary" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-brand-ink mb-1" for="newDriveUrl">Google Drive Linki (Opsiyonel)</label>
+          <input id="newDriveUrl" type="url" placeholder="https://drive.google.com/file/d/.../view"
+            class="w-full px-3.5 py-2 text-sm rounded-xl border border-brand-secondary/40 focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:border-brand-primary" />
+          <p class="mt-1 text-[11px] text-brand-secondaryDark">
+            Paylaşım ayarı <em>"Bağlantıya sahip olan herkes görüntüleyebilir"</em> olmalıdır. <code>/view</code> linkleri otomatik <code>/preview</code> formatına çevrilir.
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-brand-ink mb-1" for="newNote">Değerlendirme Notu</label>
+          <textarea id="newNote" rows="2" placeholder="2027 için öneri veya revize notu..."
+            class="w-full px-3.5 py-2 text-sm rounded-xl border border-brand-secondary/40 focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:border-brand-primary resize-none"></textarea>
+        </div>
+
+        <p id="addFormError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button id="cancelAddBtn" type="button"
+            class="px-4 py-2 rounded-xl text-sm font-semibold text-brand-secondaryDark hover:bg-brand-secondarySoft transition cursor-pointer">
+            İptal
+          </button>
+          <button type="submit"
+            class="px-5 py-2 rounded-xl text-sm font-bold bg-brand-primary hover:bg-brand-primaryDark text-brand-ink shadow-xs transition cursor-pointer">
+            Panoya Ekle
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: GOOGLE DRIVE ÖNİZLEME (LIGHTBOX) -->
+  <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-ink/70 backdrop-blur-xs p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal-panel bg-white rounded-2xl shadow-2xl border border-brand-secondary/30 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-brand-secondary/20 bg-brand-bg">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 id="previewTitle" class="text-base sm:text-lg font-bold text-brand-ink truncate">Önizleme</h3>
+            <span id="previewTypeBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full"></span>
+          </div>
+          <p id="previewArea" class="text-xs text-brand-secondaryDark mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="previewExternalLink" href="#" target="_blank" rel="noopener noreferrer"
+            class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-brand-secondary/35 hover:bg-brand-secondarySoft text-brand-ink text-xs font-semibold transition">
+            Drive'da Aç
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+          <button id="closePreviewModalBtn" type="button" aria-label="Kapat"
+            class="p-1.5 rounded-xl text-brand-secondaryDark hover:text-brand-ink hover:bg-brand-secondary/20 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 bg-brand-secondarySoft relative min-h-[320px] sm:min-h-[420px] flex items-center justify-center">
+        <iframe id="previewIframe" src="" class="hidden w-full h-[55vh] border-0 bg-white" allow="autoplay; fullscreen"></iframe>
+        <div id="previewPlaceholder" class="p-8 text-center max-w-md">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-brand-primarySoft text-brand-primaryDark border border-brand-primary/40 flex items-center justify-center">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h4 class="text-sm font-bold text-brand-ink mb-1.5">Google Drive Linki Eklenmemiş</h4>
+          <p class="text-xs text-brand-secondaryDark leading-relaxed">
+            Bu kartta henüz bir Drive bağlantısı bulunmuyor. <strong>Yeni İçerik Ekle</strong> üzerinden geçerli bir Google Drive paylaşım linki eklediğinizde yüksek çözünürlüklü görsel, PDF veya video doğrudan bu pencerede açılır.
+          </p>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-brand-secondary/20 bg-white flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+        <div class="flex-1">
+          <label class="block text-xs font-bold text-brand-ink mb-1" for="previewNoteInput">Değerlendirme Notu (Anında Kaydedilir)</label>
+          <input id="previewNoteInput" type="text" placeholder="Bu tasarım hakkında karar veya revize notu yazın..."
+            class="w-full px-3.5 py-2 text-sm rounded-xl border border-brand-secondary/40 focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:border-brand-primary" />
+        </div>
+        <div class="sm:w-48">
+          <label class="block text-xs font-bold text-brand-ink mb-1" for="previewStatusSelect">2027 Durumu</label>
+          <select id="previewStatusSelect"
+            class="w-full px-3 py-2 text-sm rounded-xl border border-brand-secondary/40 bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:border-brand-primary">
+            <option value="İncelenecek">İncelenecek</option>
+            <option value="Aynı Kalabilir">Aynı Kalabilir</option>
+            <option value="Yenilenecek">Yenilenecek</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ONAY KUTUSU (Silme / Sıfırlama için alert/confirm yerine) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-ink/55 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
+    <div class="modal-panel bg-white rounded-2xl shadow-2xl border border-brand-secondary/30 w-full max-w-sm p-5">
+      <h3 id="confirmTitle" class="text-base font-bold text-brand-ink">Emin misiniz?</h3>
+      <p id="confirmMessage" class="text-sm text-brand-secondaryDark mt-1.5 leading-relaxed"></p>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-brand-secondaryDark hover:bg-brand-secondarySoft transition cursor-pointer">
+          Vazgeç
+        </button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition cursor-pointer">
+          Onayla
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_KEY = 'sea_garden_2026_2027_kanban_v2';
+      const STATUSES = ['İncelenecek', 'Aynı Kalabilir', 'Yenilenecek'];
+
+      const DEFAULT_ITEMS = [
+        {
+          id: 'SG-101',
+          title: 'Lobi Yönlendirme Tabelaları',
+          type: 'Fiziksel Alan',
+          area: 'Ana Lobi',
+          driveUrl: '',
+          status: 'İncelenecek',
+          note: 'İngilizce ve Almanca tipografi kontrastı kontrol edilecek.'
+        },
+        {
+          id: 'SG-102',
+          title: 'Restoran Menü Tasarımı',
+          type: 'Fiziksel Alan',
+          area: 'Restoran',
+          driveUrl: '',
+          status: 'Yenilenecek',
+          note: '2027 yaz sezonu için QR kod alanı büyütülecek.'
+        },
+        {
+          id: 'SG-103',
+          title: 'Havuz Başı Banner',
+          type: 'Fiziksel Alan',
+          area: 'Havuz',
+          driveUrl: '',
+          status: 'Aynı Kalabilir',
+          note: 'Güneşe dayanıklı baskı kalitesi çok iyi durumda.'
+        },
+        {
+          id: 'SG-201',
+          title: 'Lobi Ana Ekran Loop Videosu',
+          type: 'Dijital Ekran',
+          area: 'Lobi',
+          driveUrl: '',
+          status: 'İncelenecek',
+          note: '2026 dron çekimleriyle yeni kurgu planlanıyor.'
+        },
+        {
+          id: 'SG-202',
+          title: 'Sürdürülebilirlik Bilgi Ekranı',
+          type: 'Dijital Ekran',
+          area: 'Lobi Kiosk',
+          driveUrl: '',
+          status: 'Aynı Kalabilir',
+          note: 'Anlık enerji üretim verisi sorunsuz akıyor.'
+        },
+        {
+          id: 'SG-203',
+          title: 'Akşam Programı Dijital Slaytı',
+          type: 'Dijital Ekran',
+          area: 'Restoran',
+          driveUrl: '',
+          status: 'Yenilenecek',
+          note: 'Canlı müzik ve tema gecesi ikonları sadeleştirilecek.'
+        }
+      ];
+
+      // State
+      let items = loadItems();
+      let activeFilter = 'Tümü';
+      let draggedId = null;
+      let activePreviewId = null;
+      let pendingConfirmAction = null;
+      let toastTimer = null;
+
+      // DOM References
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const openAddModalBtn = document.getElementById('openAddModalBtn');
+      const addModal = document.getElementById('addModal');
+      const closeAddModalBtn = document.getElementById('closeAddModalBtn');
+      const cancelAddBtn = document.getElementById('cancelAddBtn');
+      const addForm = document.getElementById('addForm');
+      const addFormError = document.getElementById('addFormError');
+
+      const newTitle = document.getElementById('newTitle');
+      const newType = document.getElementById('newType');
+      const newStatus = document.getElementById('newStatus');
+      const newArea = document.getElementById('newArea');
+      const newDriveUrl = document.getElementById('newDriveUrl');
+      const newNote = document.getElementById('newNote');
+
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+      const resetDemoBtn = document.getElementById('resetDemoBtn');
+
+      const previewModal = document.getElementById('previewModal');
+      const closePreviewModalBtn = document.getElementById('closePreviewModalBtn');
+      const previewTitle = document.getElementById('previewTitle');
+      const previewTypeBadge = document.getElementById('previewTypeBadge');
+      const previewArea = document.getElementById('previewArea');
+      const previewExternalLink = document.getElementById('previewExternalLink');
+      const previewIframe = document.getElementById('previewIframe');
+      const previewPlaceholder = document.getElementById('previewPlaceholder');
+      const previewNoteInput = document.getElementById('previewNoteInput');
+      const previewStatusSelect = document.getElementById('previewStatusSelect');
+
+      const confirmModal = document.getElementById('confirmModal');
+      const confirmTitle = document.getElementById('confirmTitle');
+      const confirmMessage = document.getElementById('confirmMessage');
+      const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+      const confirmOkBtn = document.getElementById('confirmOkBtn');
+
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+
+      const logoUploadInput = document.getElementById('logoUploadInput');
+      const customLogoImg = document.getElementById('customLogoImg');
+      const defaultLogoSvg = document.getElementById('defaultLogoSvg');
+
+      // Helpers
+      function loadItems() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (err) {
+          console.warn('localStorage okuma hatası:', err);
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+      }
+
+      function saveItems() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (err) {
+          console.warn('localStorage yazma hatası:', err);
+        }
+      }
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2500);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function toDrivePreviewUrl(url) {
+        if (!url || typeof url !== 'string') return '';
+        const trimmed = url.trim();
+        if (!trimmed) return '';
+        const dMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]{8,})/);
+        if (dMatch && dMatch[1]) {
+          return `https://drive.google.com/file/d/${dMatch[1]}/preview`;
+        }
+        const idMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]{8,})/);
+        if (idMatch && idMatch[1]) {
+          return `https://drive.google.com/file/d/${idMatch[1]}/preview`;
+        }
+        if (trimmed.includes('drive.google.com') && trimmed.includes('/view')) {
+          return trimmed.replace(/\/view(\?.*)?$/, '/preview');
+        }
+        return trimmed;
+      }
+
+      function generateUniqueId() {
+        return 'SG-' + Date.now().toString(36).toUpperCase() + '-' + Math.floor(Math.random() * 900 + 100);
+      }
+
+      function getBadgeClass(type) {
+        return type === 'Dijital Ekran'
+          ? 'bg-brand-accentSoft text-brand-accentDark border border-brand-accent/65'
+          : 'bg-brand-primarySoft text-brand-primaryDark border border-brand-primary/50';
+      }
+
+      // Modal Helpers
+      function openAddModal() {
+        addFormError.classList.add('hidden');
+        addFormError.textContent = '';
+        addModal.classList.remove('hidden');
+        addModal.classList.add('flex');
+        setTimeout(() => newTitle.focus(), 50);
+      }
+
+      function closeAddModal() {
+        addModal.classList.add('hidden');
+        addModal.classList.remove('flex');
+        addFormError.classList.add('hidden');
+      }
+
+      function openPreviewModal(item) {
+        activePreviewId = item.id;
+        previewTitle.textContent = item.title;
+        previewTypeBadge.textContent = item.type;
+        previewTypeBadge.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full ${getBadgeClass(item.type)}`;
+        previewArea.textContent = item.area ? `Alan / Konum: ${item.area}` : 'Alan belirtilmedi';
+        previewNoteInput.value = item.note || '';
+        previewStatusSelect.value = item.status;
+
+        const previewUrl = toDrivePreviewUrl(item.driveUrl);
+        if (previewUrl) {
+          previewIframe.src = previewUrl;
+          previewIframe.classList.remove('hidden');
+          previewPlaceholder.classList.add('hidden');
+          previewExternalLink.href = item.driveUrl || previewUrl;
+          previewExternalLink.classList.remove('hidden');
+          previewExternalLink.classList.add('inline-flex');
+        } else {
+          previewIframe.src = '';
+          previewIframe.classList.add('hidden');
+          previewPlaceholder.classList.remove('hidden');
+          previewExternalLink.classList.add('hidden');
+          previewExternalLink.classList.remove('inline-flex');
+        }
+
+        previewModal.classList.remove('hidden');
+        previewModal.classList.add('flex');
+      }
+
+      function closePreviewModal() {
+        activePreviewId = null;
+        previewIframe.src = '';
+        previewModal.classList.add('hidden');
+        previewModal.classList.remove('flex');
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        confirmTitle.textContent = title;
+        confirmMessage.textContent = message;
+        pendingConfirmAction = onConfirm;
+        confirmModal.classList.remove('hidden');
+        confirmModal.classList.add('flex');
+      }
+
+      function closeConfirm() {
+        pendingConfirmAction = null;
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+      }
+
+      // Render Kanban Board
+      function renderBoard() {
+        const visible = items.filter(item => activeFilter === 'Tümü' || item.type === activeFilter);
+
+        STATUSES.forEach(status => {
+          const dropzone = document.querySelector(`[data-dropzone="${status}"]`);
+          const counter = document.querySelector(`[data-count="${status}"]`);
+          const colItems = visible.filter(i => i.status === status);
+
+          if (counter) counter.textContent = String(colItems.length);
+          if (!dropzone) return;
+
+          dropzone.innerHTML = '';
+
+          if (colItems.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'rounded-xl border border-dashed border-brand-secondary/45 bg-white/60 p-6 text-center text-xs text-brand-secondaryDark';
+            empty.textContent = 'Bu sütunda henüz içerik yok. Kartı buraya sürükleyebilir veya yeni içerik ekleyebilirsiniz.';
+            dropzone.appendChild(empty);
+            return;
+          }
+
+          colItems.forEach(item => {
+            const card = document.createElement('article');
+            card.className = 'kanban-card bg-white rounded-2xl border border-brand-secondary/30 p-3.5 shadow-xs hover:shadow-md cursor-grab active:cursor-grabbing';
+            card.draggable = true;
+            card.dataset.id = item.id;
+
+            card.innerHTML = `
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${getBadgeClass(item.type)}">
+                  ${escapeHtml(item.type)}
+                </span>
+                <button type="button" class="delete-card-btn p-1 rounded-lg text-brand-secondary hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer" title="Sil" aria-label="Kartı sil">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+
+              <h3 class="font-heading text-sm font-bold text-brand-ink leading-snug mb-1">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="text-xs text-brand-secondaryDark mb-2.5">
+                ${escapeHtml(item.area || 'Konum belirtilmedi')}
+              </p>
+
+              <div class="mb-2.5">
+                <textarea rows="2" placeholder="Not ekle..."
+                  class="inline-note w-full px-2.5 py-1.5 text-xs rounded-xl border border-brand-secondary/30 bg-brand-bg/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-primary/35 focus:border-brand-primary resize-none">${escapeHtml(item.note || '')}</textarea>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1 border-t border-brand-secondary/15">
+                <select class="quick-status flex-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-brand-secondary/35 bg-brand-secondarySoft/60 text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-primary/35 cursor-pointer" aria-label="Durum değiştir">
+                  ${STATUSES.map(st => `<option value="${st}" ${item.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                </select>
+                <button type="button" class="preview-card-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-primarySoft hover:bg-brand-primary/30 text-brand-primaryDark text-xs font-bold transition cursor-pointer shrink-0">
+                  Önizleme (Popup)
+                </button>
+              </div>
+            `;
+
+            // Drag events on card
+            card.addEventListener('dragstart', (e) => {
+              draggedId = item.id;
+              card.classList.add('dragging');
+              if (e.dataTransfer) {
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', item.id);
+              }
+            });
+            card.addEventListener('dragend', () => {
+              draggedId = null;
+              card.classList.remove('dragging');
+              document.querySelectorAll('.kanban-column').forEach(c => c.classList.remove('drag-over'));
+            });
+
+            // Inline note editing
+            const noteEl = card.querySelector('.inline-note');
+            noteEl.addEventListener('input', () => {
+              item.note = noteEl.value;
+              saveItems();
+            });
+            noteEl.addEventListener('mousedown', (e) => e.stopPropagation());
+            noteEl.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+
+            // Mobile/touch-friendly quick status dropdown
+            const statusSelect = card.querySelector('.quick-status');
+            statusSelect.addEventListener('change', () => {
+              item.status = statusSelect.value;
+              saveItems();
+              renderBoard();
+              showToast(`"${item.title}" → ${item.status}`);
+            });
+
+            // Preview popup button
+            card.querySelector('.preview-card-btn').addEventListener('click', () => {
+              openPreviewModal(item);
+            });
+
+            // Delete button
+            card.querySelector('.delete-card-btn').addEventListener('click', () => {
+              openConfirm(
+                'Kartı Sil',
+                `"${item.title}" kartını panodan silmek istediğinize emin misiniz?`,
+                () => {
+                  items = items.filter(x => x.id !== item.id);
+                  saveItems();
+                  renderBoard();
+                  showToast('Kart silindi');
+                }
+              );
+            });
+
+            dropzone.appendChild(card);
+          });
+        });
+      }
+
+      // Column Drag-and-Drop listeners
+      document.querySelectorAll('.kanban-column').forEach(col => {
+        const targetStatus = col.dataset.status;
+
+        col.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+          col.classList.add('drag-over');
+        });
+
+        col.addEventListener('dragleave', (e) => {
+          if (!col.contains(e.relatedTarget)) {
+            col.classList.remove('drag-over');
+          }
+        });
+
+        col.addEventListener('drop', (e) => {
+          e.preventDefault();
+          col.classList.remove('drag-over');
+          const id = draggedId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : null);
+          if (!id) return;
+          const found = items.find(i => i.id === id);
+          if (found && found.status !== targetStatus) {
+            found.status = targetStatus;
+            saveItems();
+            renderBoard();
+            showToast(`"${found.title}" → ${targetStatus}`);
+          }
+        });
+      });
+
+      // Add Content Modal Events (CRITICAL FIX: reliable DOMContentLoaded listeners)
+      openAddModalBtn.addEventListener('click', openAddModal);
+      closeAddModalBtn.addEventListener('click', closeAddModal);
+      cancelAddBtn.addEventListener('click', closeAddModal);
+      addModal.addEventListener('click', (e) => {
+        if (e.target === addModal) closeAddModal();
+      });
+
+      addForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = newTitle.value.trim();
+        if (!title) {
+          addFormError.textContent = 'Lütfen bir tasarım adı girin.';
+          addFormError.classList.remove('hidden');
+          newTitle.focus();
+          return;
+        }
+
+        const rawDriveUrl = newDriveUrl.value.trim();
+        const newItem = {
+          id: generateUniqueId(),
+          title,
+          type: newType.value,
+          area: newArea.value.trim() || 'Belirtilmedi',
+          status: newStatus.value,
+          driveUrl: toDrivePreviewUrl(rawDriveUrl),
+          note: newNote.value.trim()
+        };
+
+        items.unshift(newItem);
+        saveItems();
+        renderBoard();
+        addForm.reset();
+        closeAddModal();
+        showToast(`"${newItem.title}" panoya eklendi`);
+      });
+
+      // Preview Modal Events
+      closePreviewModalBtn.addEventListener('click', closePreviewModal);
+      previewModal.addEventListener('click', (e) => {
+        if (e.target === previewModal) closePreviewModal();
+      });
+      previewNoteInput.addEventListener('input', () => {
+        const item = items.find(i => i.id === activePreviewId);
+        if (!item) return;
+        item.note = previewNoteInput.value;
+        saveItems();
+        renderBoard();
+      });
+      previewStatusSelect.addEventListener('change', () => {
+        const item = items.find(i => i.id === activePreviewId);
+        if (!item) return;
+        item.status = previewStatusSelect.value;
+        saveItems();
+        renderBoard();
+        showToast(`Durum güncellendi: ${item.status}`);
+      });
+
+      // Confirm Modal Events
+      confirmCancelBtn.addEventListener('click', closeConfirm);
+      confirmModal.addEventListener('click', (e) => {
+        if (e.target === confirmModal) closeConfirm();
+      });
+      confirmOkBtn.addEventListener('click', () => {
+        if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+        closeConfirm();
+      });
+
+      // Close modals on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!addModal.classList.contains('hidden')) closeAddModal();
+          if (!previewModal.classList.contains('hidden')) closePreviewModal();
+          if (!confirmModal.classList.contains('hidden')) closeConfirm();
+        }
+      });
+
+      // Filter Buttons Events
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          filterBtns.forEach(b => {
+            const isActive = b === btn;
+            b.classList.toggle('bg-white', isActive);
+            b.classList.toggle('text-brand-primaryDark', isActive);
+            b.classList.toggle('font-bold', isActive);
+            b.classList.toggle('shadow-xs', isActive);
+            b.classList.toggle('text-brand-secondaryDark', !isActive);
+          });
+          renderBoard();
+        });
+      });
+
+      // Reset Demo Data
+      resetDemoBtn.addEventListener('click', () => {
+        openConfirm(
+          'Örnek Verileri Geri Yükle',
+          'Mevcut tüm kartlar ve notlar silinip başlangıçtaki örnek Sea Garden listesi yüklenecektir. Devam edilsin mi?',
+          () => {
+            items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+            saveItems();
+            renderBoard();
+            showToast('Örnek veriler geri yüklendi');
+          }
+        );
+      });
+
+      // Export to UTF-8 BOM CSV (Excel compatible with Turkish characters)
+      exportCsvBtn.addEventListener('click', () => {
+        const headers = ['ID', 'Başlık', 'Kategori', 'Alan', 'Durum', 'Not', 'Drive Linki'];
+        const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+        const rows = items.map(item => [
+          item.id,
+          item.title,
+          item.type,
+          item.area,
+          item.status,
+          item.note,
+          item.driveUrl
+        ].map(csvCell).join(';'));
+
+        const csvContent = '\uFEFF' + [headers.map(csvCell).join(';'), ...rows].join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Sea_Garden_2026_2027_Kararlar.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Excel/CSV dosyası indirildi');
+      });
+
+      // Local Logo Replacement
+      logoUploadInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const objectUrl = URL.createObjectURL(file);
+        customLogoImg.src = objectUrl;
+        customLogoImg.classList.remove('hidden');
+        defaultLogoSvg.classList.add('hidden');
+        showToast('Logo güncellendi');
+      });
+
+      // Initial Render
+      renderBoard();
+    });
+  </script>
+</body>
+</html>
